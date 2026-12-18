@@ -50,3 +50,15 @@ The CLI prints a small account summary and latest closed-candle details for each
 - Candle freshness thresholds need to reflect timeframe and market session.
 
 See BUILD_PLAN.md, PUBLIC_REPO_AUDIT.md, and skills/ for the roadmap and workflow specifications.
+
+## Local skill workflows
+The safe skill loader discovers the Forex workflow Markdown files and their local Markdown references. It does not run ZIP-supplied Python scripts or make network calls.
+
+```powershell
+python -m pip install -e ".[dev]"
+forex-skills list
+forex-skills suggest "audit stale OHLC candles"
+forex-skills show forex-market-data
+pytest -q
+```
+See [Skill Engine](docs/SKILL_ENGINE.md) and [ZIP Porting Gate](docs/ZIP_PORTING_GATE.md).
