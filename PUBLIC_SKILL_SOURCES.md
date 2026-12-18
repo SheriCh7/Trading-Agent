@@ -61,3 +61,26 @@ These are the intended local skills for this project. They are original workflow
 
 ## Implementation rule
 Store adapted skill documents under a project-controlled `skills/` directory. Each skill should define: purpose, allowed inputs, prohibited actions, required evidence, output schema, failure conditions and review owner.
+
+
+## 4. Attached ZIP: Downloads-plugin-compatible.zip
+Inventory: 62 skill directories and 515 archive entries. We reviewed skill descriptions and selected relevant workflows; we did not execute the scripts or perform a full security audit.
+
+### Adapted into this repository
+- `data-quality-checker` → `skills/forex-market-data/SKILL.md`
+- `position-sizer` → `skills/forex-risk-review/SKILL.md` (FX-specific tick value, contract size, conversion and lot-step requirements)
+- `backtest-expert` → `skills/forex-backtest-audit/SKILL.md`
+- `economic-calendar-fetcher` → `skills/forex-economic-calendar/SKILL.md` (FMP dependency removed from free default)
+- `technical-analyst` → `skills/forex-technical-analysis/SKILL.md`
+- `macro-regime-detector` + `market-environment-analysis` → `skills/forex-macro-regime/SKILL.md`
+- `pair-trade-screener` → `skills/forex-pair-stat-arb/SKILL.md`
+- `trade-hypothesis-ideator` → `skills/forex-trade-hypothesis/SKILL.md`
+- `trader-memory-core` + `signal-postmortem` → `skills/forex-trade-journal/SKILL.md`
+- `weekly-performance-digest` + `trade-performance-coach` → `skills/forex-performance-review/SKILL.md`
+- `skill-integration-tester` → `skills/forex-skill-integration/SKILL.md`
+
+### Deferred or excluded
+Stock-only tools (VCP, CANSLIM, PEAD, Stockbee, dividends, earnings, sector/theme/breadth, 13F, US equity bubble/top and equity portfolio workflows) do not map directly to spot Forex. Options advisor and Alpaca/borrow/SSR equity adapters are excluded. Developer-only skill-designer/idea-miner tools are optional and not part of the trading runtime.
+
+### Dependency and safety notes
+FMP, FINVIZ Elite and Alpaca workflows are not zero-cost/local defaults. Scrapers require current terms/robots/rate-limit review. ZIP scripts were not executed; inspect network calls, subprocesses, filesystem writes, environment-variable/secret access, dependency licences and tests before any code import. The project-authored skills are workflow specifications, not copies of the source scripts.
