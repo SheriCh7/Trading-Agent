@@ -40,7 +40,7 @@ Open Exness MT5, sign in to the DEMO account, and keep the terminal running:
 forex-agent --config config.local.toml
 ```
 
-The CLI prints a small account summary and latest closed-candle details for each configured symbol. The currently forming candle is excluded. It stops if the terminal is disconnected, broker metadata does not match, the account is not DEMO, or data is stale.
+The CLI prints a small account summary (account login is intentionally masked/omitted) and latest closed-candle details for each configured symbol. The currently forming candle is excluded. OHLC prices, timestamp ordering, tick volume, optional spread/real-volume fields, and candle freshness are validated before data is accepted. It stops if the terminal is disconnected, broker metadata does not match, the account is not DEMO, or data is stale.
 
 ## Limitations
 - MT5 Python integration is Windows-specific; MT4 is not supported.
