@@ -15,7 +15,7 @@ mt5 = ["MetaTrader5>=5.0.45"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-forex-agent = "forex_agent.cli:main"
+forex-agent = "forex_agent.cli:main"\nforex-backtest = "forex_agent.backtest_cli:main"
 forex-skills = "forex_agent.skills_cli:main"
 
 [tool.setuptools.packages.find]
