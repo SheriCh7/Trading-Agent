@@ -7,11 +7,11 @@ Updated: 2026-12-18. Research shortlist only, not a security certification. Re-c
 | Repository | Focus | Research finding | Decision |
 |---|---|---|---|
 | https://github.com/PauloHAndrade93/mt5-trading-framework | Modular MT5 | Typed, test-oriented, pluggable strategy/risk design; bundled strategy is described as a toy | Study first; inspect code/tests/licence. |
-| https://github.com/marticastany/pyeventbt | Event-driven MT5 | Apache-2.0 stated; MT5 API mock, event-driven model, separate signals/sizing/risk modules | High-priority evaluation; independently validate fills, costs and no-look-ahead claims. |
+| https://github.com/marticastany/pyeventbt | Event-driven MT5 | Apache-2.0; PyPI metadata reports Python >=3.12 and alpha status; docs describe BarEvent → Strategy → Sizing → Risk → Order → Fill pipeline | High-priority architecture evaluation, but test on Python 3.12+ separately; do not assume it's ready for live. |
 | https://github.com/syedsajjadaskari/mt5-engine | MT5-style bar backtest | Describes regression tests and accounting for equity, margin, commission, swap and slippage; explicitly pre-v1 and rejects tick/latency parity | Study accounting tests only; it uses a remote data API source. |
 | https://github.com/MegaJoctan/StrategyTester5 | MT5 tester | Adds backtesting, simulation and optimization around MT5 API | Evaluate later; verify licence, Windows compatibility and local-only operation. |
 | https://github.com/Ichinga-Samuel/aiomql | Async MT5 | MIT shown; current PyPI metadata says Python >=3.13 and pandas >=3.0.1 | Not initial baseline: conflicts with Python 3.11 plan and may increase compatibility burden. |
-| https://github.com/tomas-charvat/Dukascopy_downloader | Historical data | Current docs describe tick/M1/H1/D1 bid/ask, UTC timestamps, resumable downloads and Parquet/CSV; Python >=3.10 | Top data candidate for a controlled pilot; validate flat zero-volume candles. |
+| https://github.com/tomas-charvat/Dukascopy_downloader | Historical data | MIT; docs describe tick/M1/H1/D1 bid/ask, UTC timestamps, resumable downloads, Parquet/CSV and default rate limiting; Python >=3.10 | Top data candidate for a controlled pilot; drop/flag flat zero-volume candles and follow provider terms. |
 | https://github.com/saleem-latif/duka-data | Historical ticks | Describes Dukascopy tick decoding into M5/H1/H4/D1 with bid/ask spread; no API key | Second data candidate; verify licence, tests and provenance. |
 | https://github.com/nguyentd01/duka_dl | Historical data | MIT stated; CSV/Parquet and BID/ASK selection documented | Alternative downloader; test rate limits and completeness. |
 | https://github.com/mosiiisom/jforex-ticker-downloader | Incremental ticks | Bid/ask tick download and hourly Parquet updates | Optional; continuous Docker loop unnecessary initially; verify licence. |
@@ -51,3 +51,11 @@ Updated: 2026-12-18. Research shortlist only, not a security certification. Re-c
 
 ## Reuse gate
 Verify exact LICENSE, copyright headers, dependency licences, Python version, Windows support, tests, network calls, subprocess/file access, credential handling and vulnerabilities. Keep GPL projects isolated unless obligations are deliberately accepted.
+
+
+## Fresh source checks (2026-12-18)
+- PyEventBT repository and PyPI listing describe an event-driven MT5 framework with an MT5 API mock and independent signal/sizing/risk blocks; PyPI currently lists Python >=3.12 and alpha development status. Sources: https://github.com/marticastany/pyeventbt and https://pypi.org/project/pyeventbt/.
+- PyEventBT documentation describes chronological event flow (bar → strategy → sizing → risk → order → fill) as a design goal to prevent look-ahead; this must still be tested in our own fixtures. Source: https://pyeventbt.com/reference/events/.
+- Dukascopy_downloader currently documents BID/ASK candles and ticks, UTC timestamps, resumable downloads, rate limiting, Parquet/CSV export and zero-volume flat inactive candles; its README states MIT. Source: https://github.com/tomas-charvat/Dukascopy_downloader.
+- MT5-engine explicitly describes itself as pre-v1, bar-based and not universal tick-for-tick parity; it states that its built-in data source is an external HTTP API. Source: https://github.com/syedsajjadaskari/mt5-engine.
+
