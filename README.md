@@ -62,3 +62,35 @@ forex-skills show forex-market-data
 pytest -q
 ```
 See [Skill Engine](docs/SKILL_ENGINE.md) and [ZIP Porting Gate](docs/ZIP_PORTING_GATE.md).
+
+
+## Strategy research and backtesting (no order execution)
+
+The first deterministic research baseline is EMA 20/50 crossover with Wilder RSI 14 confirmation. A bullish crossover is considered only when RSI is in the configured 50–70 band; a bearish crossover uses 30–50. Signals are generated from closed bars only.
+
+The backtester acts on a signal at the **next bar open**, closes on an opposite confirmed signal, and closes any remaining position at the final close. It accepts explicit cost assumptions in quote-price units:
+
+- `spread_price`: full bid/ask spread in price units (not broker points)
+- `slippage_price_per_side`: assumed adverse slippage per side
+- `commission_per_unit_per_side`: commission assumption per unit, per side
+- `units`: fixed research position size
+
+Example (after installing the project in the active environment):
+
+```python
+from forex_agent.backtest import run_backtest
+from forex_agent.data.validation import validate_rates
+
+# bars should be chronological, validated, closed OHLC bars from an allowed source.
+bars = validate_rates(your_historical_rates)
+report = run_backtest(
+    bars,
+    spread_price=0.00006,  # example only; use symbol/session-specific assumptions
+    slippage_price_per_side=0.00001,
+    commission_per_unit_per_side=0.0,
+    units=1.0,
+)
+print(report["summary"])
+```
+
+The backtester is a research estimate, not a broker execution simulator. It does not yet model swaps, financing, gaps, margin, partial fills, variable spread, contract sizing, or broker-specific execution rules. Do not compare results across symbols without using appropriate symbol-specific cost assumptions. No order placement is implemented.
