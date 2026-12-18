@@ -16,6 +16,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 forex-agent = "forex_agent.cli:main"
+forex-skills = "forex_agent.skills_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
