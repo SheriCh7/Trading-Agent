@@ -61,7 +61,7 @@ def run_backtest(
             close_trade(next_bar["open"], next_bar["time"], "opposite_signal")
         if position == 0 and signal:
             position = signal
-            entry_price = next_bar["open"] + (spread_price / 2 + slippage_price_per_side) * position
+            entry_price = next_bar["open"]
             entry_time = next_bar["time"]
     if position:
         last = data[-1]
