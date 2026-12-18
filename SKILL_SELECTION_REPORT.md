@@ -1,47 +1,27 @@
-# Skill Selection Report — Local Forex Agent
+# Skill Selection Report — Expanded Forex Agent
 
-## Selected skills
+## Skills selected from ZIP analysis
+The attached ZIP contains 62 skill directories and 515 archive entries. Skill descriptions were reviewed for relevance; this was not a full security audit or execution of every script.
 
-| Skill | Priority | Why selected | Allowed authority |
-|---|---:|---|---|
-| forex-market-data | P0 | Bad/stale data can invalidate every downstream decision | Validate and reject data; no trading |
-| forex-risk-review | P0 | Independent risk checks are essential before any demo order | Approve/reject candidate under fixed rules; cannot change limits |
-| forex-backtest-audit | P0 | Prevents misleading results from leakage and unrealistic costs | Audit experiments; no execution |
-| forex-smc-confirmation | P1 | Supports structured market-structure analysis | Explain confirmed structure; cannot place orders |
-| forex-local-agent-coordination | P1 | Keeps agent roles, evidence and handoffs organized | Route tasks and reports; no privileged execution |
+| Project skill | ZIP source pattern | Priority | Rationale |
+|---|---|---:|---|
+| forex-market-data | data-quality-checker | P0 | Timestamps, OHLC, gaps, spreads and provenance |
+| forex-risk-review | position-sizer | P0 | FX tick value, contract size, conversion, lot step and margin |
+| forex-backtest-audit | backtest-expert | P0 | Leakage and realistic FX costs |
+| forex-economic-calendar | economic-calendar-fetcher | P1 | Event risk; FMP path excluded from free default |
+| forex-technical-analysis | technical-analyst | P1 | Multi-timeframe price structure |
+| forex-macro-regime | macro-regime-detector + market-environment-analysis | P1 | Relative central-bank and macro drivers |
+| forex-pair-stat-arb | pair-trade-screener | P2 | Cointegration research with shared-currency controls |
+| forex-trade-hypothesis | trade-hypothesis-ideator | P1 | Falsifiable hypotheses and kill criteria |
+| forex-trade-journal | trader-memory-core + signal-postmortem | P0 | Trade lifecycle and postmortems |
+| forex-performance-review | weekly-performance-digest + trade-performance-coach | P1 | Expectancy, MAE/MFE, costs and process review |
+| forex-skill-integration | skill-integration-tester | P1 | Offline skill and handoff checks |
 
-## Agent roles
-1. **Market Analyst:** summarize market state, timeframe alignment and data quality. Read-only.
-2. **Strategy Researcher:** propose testable hypotheses and parameter ranges. Cannot deploy a strategy.
-3. **Risk Reviewer:** inspect candidate trades and enforce configured limits. Must be deterministic for hard gates.
-4. **Backtest Auditor:** inspect data splits, costs, leakage, robustness and reports.
-5. **Execution Monitor:** observe demo account state, order acknowledgements and position reconciliation. It does not invent or approve trades.
+## Roles
+Market Analyst (read-only), Strategy Researcher (hypothesis only), Risk Reviewer (deterministic hard gates), Backtest Auditor (independent review), Execution Monitor (demo observation only).
 
-## Skill contract
-Every skill must:
-- State its purpose and scope.
-- Declare permitted input data and tools.
-- Produce timestamped, evidence-linked outputs.
-- State uncertainty and missing information.
-- Fail closed when required data is absent.
-- Never ask for or expose passwords, API keys or account secrets.
-- Never override hard-coded risk limits.
-- Never directly place live orders.
-- Keep a reproducible audit trail.
+## Deferred ZIP skills
+Equity-specific VCP, CANSLIM, PEAD, earnings, Stockbee, dividend, sector/theme/breadth and 13F tools are not directly suitable for spot Forex. Options advisor and Alpaca/borrow/SSR equity adapters are excluded. Skill designer and skill idea miner are optional developer utilities, not trading capabilities.
 
-## Priority implementation sequence
-1. Build market-data validation and deterministic risk review first.
-2. Build backtest audit checks before strategy optimization.
-3. Add SMC confirmation after timestamp/causality tests pass.
-4. Add multi-agent coordination last; it is orchestration, not a prerequisite for safe execution.
-
-## Rejected or deferred capabilities
-- Autonomous live order placement by an LLM.
-- Arbitrary shell/code execution from agent-generated plans.
-- Unverified economic-calendar scraping.
-- Cloud model calls or paid APIs.
-- Large multi-agent frameworks that exceed the 16 GB CPU-only machine budget.
-- Strategy optimization before a trustworthy baseline and out-of-sample evaluation.
-
-## Definition of done
-A skill is accepted only when it has test cases, a stable input/output format, explicit failure behavior, a review owner and evidence that it cannot bypass the independent risk engine.
+## Safety contract
+No skill may request secrets, invoke unrestricted shell, bypass deterministic risk, or place live orders. Skills cite timestamped inputs, distinguish facts from hypotheses and fail closed on missing data. FMP/FINVIZ Elite/Alpaca integrations are not part of the free/local core.
