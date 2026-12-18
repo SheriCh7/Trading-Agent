@@ -24,3 +24,27 @@ def test_backtest_returns_report_without_signals():
     report = run_backtest(bars, fast_period=5, slow_period=10, rsi_period=5)
     assert report["summary"]["trade_count"] == 0
     assert report["summary"]["net_pnl"] == 0.0
+
+
+def test_backtest_uses_entry_and_exit_historical_spreads():
+    bars = make_bars([1.0 + i * 0.001 for i in range(100)])
+    spreads = [0.0001] * len(bars)
+    report = run_backtest(
+        bars, fast_period=5, slow_period=10, rsi_period=5,
+        spread_prices=spreads,
+    )
+    assert report["summary"]["spread_model"] == "per_bar"
+
+
+def test_backtest_rejects_spread_length_mismatch():
+    bars = make_bars([1.0 + i * 0.001 for i in range(100)])
+    with pytest.raises(ValueError, match="length must match"):
+        run_backtest(bars, spread_prices=[0.0001])
+
+
+def test_backtest_rejects_negative_historical_spread():
+    bars = make_bars([1.0 + i * 0.001 for i in range(100)])
+    spreads = [0.0001] * len(bars)
+    spreads[5] = -0.0001
+    with pytest.raises(ValueError, match="Invalid spread"):
+        run_backtest(bars, spread_prices=spreads)
