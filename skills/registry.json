@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "execution_policy": "markdown_only_no_script_execution",
+  "skills": [
+    {"name":"forex-market-data","status":"enabled","kind":"guidance"},
+    {"name":"forex-risk-review","status":"enabled","kind":"guidance"},
+    {"name":"forex-backtest-audit","status":"enabled","kind":"guidance"},
+    {"name":"forex-economic-calendar","status":"enabled","kind":"guidance"},
+    {"name":"forex-technical-analysis","status":"enabled","kind":"guidance"},
+    {"name":"forex-macro-regime","status":"enabled","kind":"guidance"},
+    {"name":"forex-pair-stat-arb","status":"enabled","kind":"guidance"},
+    {"name":"forex-trade-hypothesis","status":"enabled","kind":"guidance"},
+    {"name":"forex-trade-journal","status":"enabled","kind":"guidance"},
+    {"name":"forex-performance-review","status":"enabled","kind":"guidance"},
+    {"name":"forex-skill-integration","status":"enabled","kind":"guidance"}
+  ],
+  "safety": {
+    "may_place_orders": false,
+    "may_change_account_mode": false,
+    "may_enable_live_trading": false,
+    "may_execute_skill_scripts": false,
+    "network_access_from_skill_runtime": false,
+    "missing_or_stale_data_action": "abstain"
+  }
+}
