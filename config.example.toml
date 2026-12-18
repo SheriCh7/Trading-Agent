@@ -1,0 +1,16 @@
+[app]
+mode = "demo"
+timezone = "UTC"
+log_level = "INFO"
+
+[mt5]
+terminal_path = ""
+expected_broker = "Exness"
+symbols = ["EURUSD", "GBPUSD", "USDJPY"]
+timeframe = "M15"
+bars = 500
+max_bar_age_minutes = 45
+
+[safety]
+trading_enabled = false
+allow_live_account = false
